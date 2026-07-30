@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Código Genético de la Escasez — Método L.I.B.E.R.A.®</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-deep:#0E3B2C;
+  --green-mid:#1D5C43;
+  --green-bright:#3F8F5F;
+  --green-pale:#E4EDE3;
+  --ivory:#FAF6EA;
+  --ivory-dim:#F1EADA;
+  --gold:#C7A03B;
+  --gold-bright:#E7CB7A;
+  --ink:#182620;
+  --ink-soft:#3E4A43;
+  --oxblood:#8C3B2E;
+  --amber:#C07A2E;
+  --violet:#6E5480;
+  --line:rgba(199,160,59,0.35);
+  --shadow:0 12px 32px rgba(14,59,44,0.18);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'Montserrat',sans-serif;
+  font-weight:400;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:'Playfair Display',serif;
+  margin:0 0 .4em 0;
+  color:var(--green-deep);
+  letter-spacing:.2px;
+}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:600;
+}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+::selection{background:var(--gold-bright);}
+
+/* ---------- shell ---------- */
+#app{max-width:1040px;margin:0 auto;padding:0 20px 60px;}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,var(--green-deep) 0%,var(--green-mid) 100%);
+  padding:14px 18px;
+  box-shadow:var(--shadow);
+  margin:0 -20px 26px;
+}
+.topbar-inner{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{
+  width:34px;height:34px;border-radius:50%;
+  border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold-bright);font-family:'Playfair Display',serif;font-weight:700;font-size:15px;
+  background:radial-gradient(circle at 35% 30%, rgba(231,203,122,0.18), transparent 70%);
+}
+.brand-text{color:var(--ivory);}
+.brand-text .t1{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;letter-spacing:.3px;}
+.brand-text .t2{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--gold-bright);text-transform:uppercase;}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab-btn{
+  border:1px solid transparent;background:transparent;color:rgba(250,246,234,0.55);
+  padding:7px 11px;border-radius:20px;font-size:11.5px;font-family:'IBM Plex Mono',monospace;
+  white-space:nowrap;letter-spacing:.03em;transition:all .2s;
+}
+.tab-btn:hover{color:var(--ivory);}
+.tab-btn.active{background:rgba(231,203,122,0.15);border-color:var(--gold);color:var(--gold-bright);}
+
+.saved-flag{
+  position:fixed;bottom:18px;right:18px;background:var(--green-deep);color:var(--gold-bright);
+  font-family:'IBM Plex Mono',monospace;font-size:11px;padding:8px 14px;border-radius:20px;
+  border:1px solid var(--gold);opacity:0;transform:translateY(6px);transition:all .35s;pointer-events:none;z-index:60;
+}
+.saved-flag.show{opacity:1;transform:translateY(0);}
+
+/* ---------- card / frame ---------- */
+.card{
+  background:var(--ivory);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:30px 32px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.note-frame{
+  position:relative;
+  border:2px solid var(--gold);
+  border-radius:4px;
+  padding:2px;
+}
+.note-frame::before{
+  content:"";position:absolute;inset:6px;border:1px solid var(--gold);border-radius:2px;pointer-events:none;
+}
+.note-inner{
+  position:relative;padding:44px 34px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 8px, rgba(199,160,59,0.05) 8px 9px),
+    radial-gradient(circle at 50% 0%, rgba(231,203,122,0.10), transparent 60%),
+    var(--green-deep);
+  color:var(--ivory);border-radius:2px;overflow:hidden;
+}
+.corner{position:absolute;width:26px;height:26px;color:var(--gold);opacity:.85;}
+.corner.tl{top:14px;left:14px;}
+.corner.tr{top:14px;right:14px;transform:scaleX(-1);}
+.corner.bl{bottom:14px;left:14px;transform:scaleY(-1);}
+.corner.br{bottom:14px;right:14px;transform:scale(-1,-1);}
+
+.section-head{display:flex;align-items:baseline;gap:10px;margin-bottom:18px;}
+.section-num{
+  font-family:'IBM Plex Mono',monospace;color:var(--gold);font-size:12px;border:1px solid var(--gold);
+  border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.divider{
+  height:1px;margin:20px 0;
+  background:linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+  opacity:.5;
+}
+
+/* ---------- forms ---------- */
+label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;letter-spacing:.02em;}
+label:first-child{margin-top:0;}
+input[type=text],input[type=number],textarea,select{
+  width:100%;padding:11px 13px;border:1px solid #cfc4a4;border-radius:3px;background:#fff;
+  font-family:'Montserrat',sans-serif;font-size:14px;color:var(--ink);
+}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;}
+textarea{min-height:70px;resize:vertical;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 20px;}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+.chip{
+  padding:8px 14px;border:1px solid #cfc4a4;border-radius:20px;font-size:12.5px;background:#fff;
+  transition:all .15s;user-select:none;
+}
+.chip.on{background:var(--green-deep);color:var(--gold-bright);border-color:var(--green-deep);}
+.chip.risk.on{background:var(--oxblood);border-color:var(--oxblood);color:#fff;}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:3px;border:1px solid var(--green-deep);
+  background:var(--green-deep);color:var(--ivory);font-weight:600;font-size:13.5px;letter-spacing:.02em;
+}
+.btn:hover{background:var(--green-mid);}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--green-deep);}
+.btn.gold:hover{background:var(--gold-bright);}
+.btn.ghost{background:transparent;color:var(--green-deep);}
+.btn.danger{background:transparent;border-color:var(--oxblood);color:var(--oxblood);}
+.btn.small{padding:7px 13px;font-size:12px;}
+.nav-row{display:flex;justify-content:space-between;margin-top:8px;gap:10px;flex-wrap:wrap;}
+
+/* ---------- family tree ---------- */
+.gen-row{margin-bottom:26px;}
+.gen-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block;}
+.gen-cards{display:flex;gap:14px;flex-wrap:wrap;}
+.person-card{
+  width:168px;border:1px solid var(--line);border-radius:6px;padding:14px;background:#fff;
+  border-top:4px solid var(--gold);cursor:pointer;transition:transform .15s;position:relative;
+}
+.person-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+.person-name{font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:var(--green-deep);}
+.person-role{font-size:11px;color:var(--ink-soft);margin-bottom:6px;}
+.status-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;}
+.person-meta{font-size:11px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+.add-card{
+  width:168px;border:1.5px dashed var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:6px;color:var(--gold);font-size:12px;font-weight:600;min-height:90px;background:transparent;
+}
+.add-card:hover{background:var(--gold-bright);opacity:.15;}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(14,59,44,0.55);z-index:100;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 16px;}
+.modal{background:var(--ivory);border-radius:6px;max-width:640px;width:100%;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,0.3);border-top:5px solid var(--gold);}
+.modal-close-row{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
+
+/* ---------- genogram visual ---------- */
+.tree-wrap{background:#fff;border:1px solid var(--line);border-radius:6px;padding:30px 20px;overflow-x:auto;}
+.tree-gen{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;position:relative;padding-bottom:26px;}
+.tree-connector{width:1px;height:22px;background:var(--gold);margin:0 auto;}
+.tree-node{
+  width:96px;text-align:center;font-size:11px;
+}
+.tree-node .dot{
+  width:52px;height:52px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-family:'Playfair Display',serif;font-weight:700;font-size:16px;border:2px solid rgba(255,255,255,0.7);
+  box-shadow:0 3px 8px rgba(0,0,0,0.18);
+}
+.tree-node .nm{font-weight:600;color:var(--ink);}
+.tree-node .rl{color:var(--ink-soft);font-size:10px;}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:12px;}
+.legend span{display:flex;align-items:center;gap:6px;}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block;}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;padding-left:26px;}
+.timeline::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--gold);}
+.tl-item{position:relative;margin-bottom:22px;}
+.tl-item::before{content:"";position:absolute;left:-26px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--green-deep);border:2px solid var(--gold);}
+.tl-year{font-family:'IBM Plex Mono',monospace;color:var(--gold);font-weight:600;font-size:13px;}
+
+/* ---------- phrases ---------- */
+.phrase-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:16px;}
+.phrase-col{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;min-height:60px;}
+.phrase-col h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:8px;font-family:'IBM Plex Mono',monospace;}
+.phrase-tag{background:var(--green-pale);border-radius:4px;padding:8px 10px;font-size:13px;margin-bottom:6px;font-style:italic;color:var(--ink);}
+.phrase-tag small{display:block;font-style:normal;color:var(--ink-soft);font-size:10.5px;margin-top:2px;}
+
+/* ---------- index / radar ---------- */
+.index-block{margin-bottom:24px;}
+.index-block h3{font-size:15.5px;display:flex;align-items:center;gap:8px;}
+.subtotal-badge{
+  font-family:'IBM Plex Mono',monospace;background:var(--green-deep);color:var(--gold-bright);
+  padding:4px 10px;border-radius:12px;font-size:11px;margin-left:auto;
+}
+.index-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #eee3c8;font-size:13.5px;gap:10px;}
+.scale-row{display:flex;gap:6px;}
+.scale-btn{width:30px;height:30px;border-radius:50%;border:1px solid #cfc4a4;background:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+.scale-btn.on{background:var(--oxblood);color:#fff;border-color:var(--oxblood);}
+
+.seal-wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center;margin:20px 0;}
+.seal{
+  width:158px;height:158px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--green-mid), var(--green-deep) 70%);
+  border:4px double var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ivory);
+  box-shadow:inset 0 0 18px rgba(0,0,0,0.35), var(--shadow);
+}
+.seal .pct{font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:600;color:var(--gold-bright);}
+.seal .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-top:2px;}
+.seal .band{font-family:'Playfair Display',serif;font-size:13px;margin-top:6px;text-align:center;padding:0 10px;}
+
+.band-note{background:var(--green-pale);border-left:4px solid var(--green-deep);padding:14px 16px;border-radius:4px;font-size:13.5px;}
+
+/* ---------- findings ---------- */
+.finding{background:#fff;border-left:4px solid var(--gold);padding:14px 18px;border-radius:4px;margin-bottom:12px;font-size:14px;}
+.finding .tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:4px;}
+
+/* ---------- final report ---------- */
+.declar{
+  font-family:'Playfair Display',serif;font-style:italic;font-size:16px;line-height:1.7;color:var(--ivory);text-align:center;
+}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:640px){.report-grid{grid-template-columns:1fr;}}
+.mini-stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
+.mini-stat .n{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--green-deep);font-weight:600;}
+.mini-stat .l{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+
+footer.credit{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#a9a08a;margin-top:14px;}
+
+@media print{
+  .no-print{display:none !important;}
+  body{background:#fff;}
+  #app{max-width:100%;padding:0;}
+  .card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="saved-flag" id="savedFlag">Expediente guardado</div>
+<script>
+/* ================= DATA ================= */
+const EVENTOS=[
+ {k:'quiebra',label:'Quiebra económica importante',pts:3},
+ {k:'tierras',label:'Pérdida de tierras o patrimonio',pts:3},
+ {k:'expropiacion',label:'Expropiación',pts:3},
+ {k:'embargos',label:'Embargos',pts:2},
+ {k:'herenciac',label:'Herencia conflictiva',pts:2},
+ {k:'estafa',label:'Estafa importante',pts:3},
+ {k:'negocio',label:'Negocio familiar quebrado',pts:2},
+ {k:'migracion',label:'Migración por necesidad económica',pts:2},
+ {k:'guerra',label:'Pérdidas por guerra, violencia o desplazamiento',pts:3},
+ {k:'robo',label:'Robo significativo',pts:2},
+];
+const SECRETOS=['Quiebras ocultas','Herencias robadas','Deudas ocultas','Empresas quebradas','Familiares encarcelados','Pérdidas nunca habladas','Negocios ilegales','Otro secreto financiero'];
+const CREENCIAS=[
+ {k:'c1',label:'"Los ricos son malos."',pts:1},
+ {k:'c2',label:'"El dinero cambia a las personas."',pts:1},
+ {k:'c3',label:'"Es mejor ser pobre pero honrado."',pts:1},
+ {k:'c4',label:'"Nunca alcanza."',pts:1},
+ {k:'c5',label:'"Todos los negocios terminan mal."',pts:2},
+ {k:'c6',label:'"No nacimos para ser ricos."',pts:2},
+ {k:'c7',label:'"El dinero trae problemas."',pts:2},
+ {k:'c8',label:'"Hay que sufrir para ganar dinero."',pts:2},
+ {k:'c9',label:'"Cobrar es abusar."',pts:2},
+ {k:'c10',label:'"Ahorrar no sirve."',pts:1},
+];
+const CONDUCTAS=[
+ {k:'p1',label:'Deudas en varias generaciones',pts:2},
+ {k:'p2',label:'Fracasos empresariales repetidos',pts:2},
+ {k:'p3',label:'Dependencia económica',pts:2},
+ {k:'p4',label:'Nadie invierte',pts:1},
+ {k:'p5',label:'Miedo constante a perder dinero',pts:2},
+ {k:'p6',label:'Trabajo excesivo sin prosperar',pts:2},
+ {k:'p7',label:'Nadie habla de dinero',pts:1},
+ {k:'p8',label:'Conflictos familiares por dinero',pts:2},
+ {k:'p9',label:'Éxito seguido de pérdidas',pts:3},
+ {k:'p10',label:'Rupturas familiares por herencias',pts:2},
+];
+const RELACION=[
+ {k:'r1',label:'Me cuesta cobrar',pts:2},
+ {k:'r2',label:'Me siento culpable cuando gano más',pts:3},
+ {k:'r3',label:'Gasto rápidamente el dinero',pts:2},
+ {k:'r4',label:'Me cuesta ahorrar',pts:2},
+ {k:'r5',label:'Tengo miedo a invertir',pts:2},
+ {k:'r6',label:'Evito mirar mis finanzas',pts:2},
+ {k:'r7',label:'Trabajo mucho y gano poco',pts:2},
+ {k:'r8',label:'Siento ansiedad cuando recibo grandes cantidades',pts:3},
+ {k:'r9',label:'Saboteo oportunidades económicas',pts:3},
+ {k:'r10',label:'Tengo miedo al éxito',pts:3},
+];
+const LEALTADES=[
+ {k:'l1',label:'Siento que si gano más que mis padres los traiciono.'},
+ {k:'l2',label:'Me incomoda tener más dinero que mi familia.'},
+ {k:'l3',label:'Siento que debo rescatar económicamente a otros.'},
+ {k:'l4',label:'Me cuesta disfrutar lo que gano.'},
+ {k:'l5',label:'Creo que debo sufrir para merecer prosperidad.'},
+ {k:'l6',label:'Cuando mejoran mis ingresos aparece algún problema.'},
+ {k:'l7',label:'Siento miedo de destacar.'},
+ {k:'l8',label:'Si prospero temo alejarme de mi familia.'},
+];
+const ESTADOS=[
+ {k:'prosperidad',label:'Prosperidad',color:'#3F8F5F'},
+ {k:'estabilidad',label:'Estabilidad',color:'#C7A03B'},
+ {k:'deudas',label:'Deudas',color:'#C07A2E'},
+ {k:'quiebra',label:'Quiebra',color:'#8C3B2E'},
+ {k:'fallecido',label:'Fallecido',color:'#8a8f8c'},
+ {k:'herencia',label:'Herencia / conflicto',color:'#6E5480'},
+];
+const GEN_LABELS={1:'Bisabuelos',2:'Abuelos',3:'Padres y tíos',4:'Tu generación'};
+const CATEGORIAS_FRASE=['Escasez','Culpa','Sacrificio','Desconfianza','Miedo','Orgullo/otra'];
+
+const HALLAZGOS_BANCO={
+  A:["En tu historia familiar aparecen pérdidas patrimoniales importantes. Puede ser útil explorar cómo esos episodios siguen influyendo en tus decisiones económicas actuales.",
+     "Se detectan varios eventos críticos —quiebras, estafas o pérdidas— a lo largo de las generaciones. Esto sugiere que el dinero fue, para tu clan, un territorio de amenaza más que de confianza."],
+  B:["Las frases heredadas sobre el dinero muestran una carga de desconfianza y escasez. Vale la pena revisar cuáles de esas creencias siguen operando hoy sin que las hayas cuestionado.",
+     "Aparecen mensajes que asocian el dinero con culpa o peligro. Reconocerlos es el primer paso para dejar de repetirlos automáticamente."],
+  C:["Se observan conductas repetidas —como el exceso de trabajo sin prosperar o el silencio alrededor del tema— que atraviesan más de una generación.",
+     "Los patrones de conducta detectados sugieren un ciclo familiar en torno al dinero que rara vez fue nombrado en voz alta."],
+  D:["Tu relación actual con el dinero muestra tensiones —dificultad para cobrar, ahorrar o disfrutar lo ganado— que suelen tener raíces más antiguas que tu propia historia.",
+     "Hoy convives con incomodidades económicas que probablemente no comenzaron contigo, sino que las heredaste como parte del sistema familiar."],
+  E:["Aparecen lealtades invisibles significativas: la sensación de que prosperar podría alejarte o traicionar a tu familia. Esto suele frenar el éxito de forma silenciosa.",
+     "Se detecta un vínculo entre tu bienestar económico y el bienestar (o el sufrimiento) de tu familia de origen. Nombrar esa lealtad es el primer paso para soltarla sin culpa."]
+};
+const HALLAZGO_POSITIVO=["Se observan también episodios de prosperidad o emprendimiento exitoso en tu linaje. Esos recursos familiares también forman parte de tu historia y pueden sostener tu proceso."];
+
+/* ================= STATE ================= */
+function blankPersonal(){return {nombre:'',edad:'',profesion:'',ingresos:'',situacion:''};}
+function blankState(){
+  return {
+    tab:0,
+    modo:'personal',
+    personal:blankPersonal(),
+    familia:[],
+    cronologia:[],
+    frases:[],
+    fraseMasEscuchada:'',
+    fraseQueSigue:'',
+    indiceB:{}, indiceC:{}, indiceD:{}, indiceE:{},
+    hipotesis:{patron:'',miembro:'',repito:'',nuevaHistoria:''},
+    conclusiones:{bloqueo1:'',bloqueo2:'',bloqueo3:'',fortaleza1:'',fortaleza2:'',fortaleza3:'',aprendizaje:''},
+    modalPersonId:null
+  };
+}
+let state=blankState();
+function load(){
+  try{
+    const raw=localStorage.getItem('genograma_financiero_v1');
+    if(raw){const parsed=JSON.parse(raw);state=Object.assign(blankState(),parsed);}
+  }catch(e){console.warn('No se pudo cargar el expediente guardado',e);}
+}
+let saveTimer=null;
+function save(){
+  try{
+    localStorage.setItem('genograma_financiero_v1',JSON.stringify(state));
+    const f=document.getElementById('savedFlag');
+    if(f){f.classList.add('show');clearTimeout(saveTimer);saveTimer=setTimeout(()=>f.classList.remove('show'),1400);}
+  }catch(e){console.warn('No se pudo guardar',e);}
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+
+/* ================= CALCULATIONS ================= */
+function computeA(){
+  let score=0;const detected=[];
+  EVENTOS.forEach(ev=>{
+    const present=state.familia.some(p=>(p.eventos||[]).includes(ev.k));
+    if(present){score+=ev.pts;detected.push(ev.label);}
+  });
+  return {score,max:EVENTOS.reduce((a,e)=>a+e.pts,0),detected};
+}
+function computeChecklist(list,answers){
+  let score=0;const detected=[];
+  list.forEach(it=>{if(answers[it.k]){score+=it.pts;detected.push(it.label);}});
+  return {score,max:list.reduce((a,e)=>a+e.pts,0),detected};
+}
+function computeE(){
+  let score=0;
+  LEALTADES.forEach(it=>{score+=(state.indiceE[it.k]||0);});
+  return {score,max:LEALTADES.length*3};
+}
+function allSubtotals(){
+  const A=computeA(),B=computeChecklist(CREENCIAS,state.indiceB),C=computeChecklist(CONDUCTAS,state.indiceC),
+        D=computeChecklist(RELACION,state.indiceD),E=computeE();
+  return {A,B,C,D,E,total:A.score+B.score+C.score+D.score+E.score};
+}
+function getBand(total){
+  if(total<=15)return {label:'Patrón Bajo',desc:'No se observan suficientes indicadores de repetición transgeneracional. Es probable que tus desafíos económicos actuales dependan principalmente de hábitos, decisiones o circunstancias presentes.'};
+  if(total<=30)return {label:'Patrón Moderado',desc:'Existen varios eventos familiares que podrían estar influyendo en tu narrativa económica. Vale la pena explorar las creencias heredadas y los mensajes aprendidos durante la infancia.'};
+  if(total<=50)return {label:'Patrón Elevado',desc:'Se observan múltiples repeticiones entre generaciones. Es recomendable profundizar en el Genograma Financiero e identificar las lealtades invisibles dentro del proceso terapéutico.'};
+  return {label:'Patrón Transgeneracional Significativo',desc:'Tu historia muestra una alta concentración de pérdidas económicas, creencias limitantes y conductas repetitivas entre generaciones. Esto no determina tu destino: indica que conviene un proceso profundo de exploración y resignificación.'};
+}
+
+/* ================= RENDER HELPERS ================= */
+function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild;}
+function corners(){
+  return `<svg class="corner tl" viewBox="0 0 26 26"><path d="M2 24 L2 8 Q2 2 8 2 L24 2" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>
+  <svg class="corner tr" viewBox="0 0 26 26"><path d="M2 24 L2 8 Q2 2 8 2 L24 2" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>
+  <svg class="corner bl" viewBox="0 0 26 26"><path d="M2 24 L2 8 Q2 2 8 2 L24 2" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>
+  <svg class="corner br" viewBox="0 0 26 26"><path d="M2 24 L2 8 Q2 2 8 2 L24 2" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>`;
+}
+
+const TABS=[
+ {label:'Portada'},{label:'Tu Información'},{label:'Árbol Familiar'},{label:'Mapa Visual'},
+ {label:'Cronología'},{label:'Mapa de Frases'},{label:'Índice IRTF'},{label:'Hallazgos'},{label:'Informe Final'}
+];
+
+function renderTopbar(){
+  return `<div class="topbar"><div class="topbar-inner">
+    <div class="brand"><div class="brand-mark">L</div>
+      <div class="brand-text"><div class="t1">El Código Genético de la Escasez</div><div class="t2">Método L.I.B.E.R.A.® · Serie IRTF</div></div>
+    </div>
+    <div class="tabs">${TABS.map((t,i)=>`<button class="tab-btn ${state.tab===i?'active':''}" data-goto="${i}">${String(i).padStart(2,'0')} · ${t.label}</button>`).join('')}</div>
+  </div></div>`;
+}
+
+function navRow(prevLabel,nextLabel){
+  return `<div class="nav-row">
+    <button class="btn ghost no-print" data-goto="${Math.max(0,state.tab-1)}" ${state.tab===0?'style="visibility:hidden"':''}>&larr; ${prevLabel||'Anterior'}</button>
+    <button class="btn gold no-print" data-goto="${Math.min(TABS.length-1,state.tab+1)}" ${state.tab===TABS.length-1?'style="visibility:hidden"':''}>${nextLabel||'Siguiente'} &rarr;</button>
+  </div>`;
+}
+
+/* ---- 0. Portada ---- */
+function renderPortada(){
+  return `
+  <div class="note-frame">
+    <div class="note-inner" style="text-align:center;">
+      ${corners()}
+      <div class="eyebrow" style="color:var(--gold-bright)">Diagnóstico Financiero Transgeneracional</div>
+      <h1 style="color:var(--ivory);font-size:32px;margin-top:10px;">El Código Genético<br>de la Escasez</h1>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--gold);margin:14px 0 20px;">
+        EXPEDIENTE TERAPÉUTICO DEL KARMA FINANCIERO DEL CLAN
+      </div>
+      <p style="max-width:520px;margin:0 auto 22px;color:rgba(250,246,234,0.85);font-size:14.5px;">
+        Toda persona hereda algo más que apellidos: hereda un guion invisible sobre lo que "puede" o "no puede"
+        tener con el dinero. Esta app-diagnóstico rastrea ese guion a través de tres generaciones y te muestra,
+        en un mapa visual, exactamente dónde nació tu escasez... y qué patrón sigues repitiendo hoy sin saberlo.
+      </p>
+      <div class="chip-group" id="modo-group" style="justify-content:center;margin-bottom:22px;">
+        <span class="chip ${state.modo==='personal'?'on':''}" data-modo="personal" style="color:var(--ivory);border-color:var(--gold);">Voy a explorar mi propia historia</span>
+        <span class="chip ${state.modo==='cliente'?'on':''}" data-modo="cliente" style="color:var(--ivory);border-color:var(--gold);">Voy a acompañar a otra persona en este proceso</span>
+      </div>
+      <button class="btn gold no-print" data-goto="1" style="font-size:14px;padding:14px 30px;">▶ Comenzar mi expediente</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-head"><h3 style="margin:0;">Durante este proceso identificarás</h3></div>
+    <div class="chip-group">
+      ${['Pérdidas económicas','Quiebras','Estafas','Herencias conflictivas','Migraciones','Secretos familiares','Frases repetidas','Profesiones','Roles económicos','Deudas','Patrones de abundancia','Bloqueos transgeneracionales'].map(x=>`<span class="chip">${x}</span>`).join('')}
+    </div>
+    <div class="divider"></div>
+    <p style="font-size:13px;color:var(--ink-soft);margin:0;">La información se guarda automáticamente en este navegador mientras se completa el expediente. Al final se puede exportar como PDF.</p>
+  </div>`;
+}
+
+/* ---- 1. Info personal ---- */
+function renderInfo(){
+  const p=state.personal;
+  const esCliente=state.modo==='cliente';
+  const quien=esCliente?'de la persona que acompañas':'tuya';
+  return `<div class="card">
+    <div class="section-head"><div class="section-num">01</div><h2 style="margin:0;">Información ${quien}</h2></div>
+    ${esCliente?`<p style="font-size:13px;color:var(--ink-soft);margin-top:0;">Registra los datos de la persona con quien vas a completar este proceso.</p>`:''}
+    <div class="grid2">
+      <div><label>Nombre</label><input type="text" id="f-nombre" value="${p.nombre}" placeholder="${esCliente?'Nombre de la persona':'Tu nombre'}"></div>
+      <div><label>Edad</label><input type="number" id="f-edad" value="${p.edad}" placeholder="Edad"></div>
+    </div>
+    <div class="grid2">
+      <div><label>Profesión / oficio</label><input type="text" id="f-profesion" value="${p.profesion}" placeholder="A qué se dedica"></div>
+      <div><label>Ingresos actuales (rango, opcional)</label><input type="text" id="f-ingresos" value="${p.ingresos}" placeholder="Ej: variable, estable, en pausa..."></div>
+    </div>
+    <label>¿Cómo califica${esCliente?'':'s'} su situación financiera hoy?</label>
+    <div class="chip-group" id="f-situacion-group">
+      ${['Muy difícil','Difícil','Estable','Buena','Excelente'].map(s=>`<span class="chip ${p.situacion===s?'on':''}" data-sit="${s}">${s}</span>`).join('')}
+    </div>
+  </div>
+  ${navRow('',TABS[2].label)}`;
+}
+
+/* ---- 2. Árbol familiar ---- */
+function personCard(p){
+  const est=ESTADOS.find(e=>e.k===p.estado)||ESTADOS[1];
+  return `<div class="person-card" style="border-top-color:${est.color}" data-open="${p.id}">
+    <div class="person-name">${p.nombre||'Sin nombre'}</div>
+    <div class="person-role">${p.rol||'—'}${p.nacimiento?(' · '+p.nacimiento):''}</div>
+    <div class="person-meta"><span class="status-dot" style="background:${est.color}"></span>${est.label}</div>
+  </div>`;
+}
+function renderArbol(){
+  const gens=[1,2,3,4];
+  return `<div class="card">
+    <div class="section-head"><div class="section-num">02</div><h2 style="margin:0;">Árbol familiar</h2></div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin-top:0;">Agrega a cada integrante que quieras mapear. Haz clic sobre una tarjeta para editar su ficha completa.</p>
+    ${gens.map(g=>{
+      const members=state.familia.filter(p=>p.generacion===g);
+      return `<div class="gen-row"><span class="gen-label">${GEN_LABELS[g]}</span>
+        <div class="gen-cards">
+          ${members.map(personCard).join('')}
+          <button class="add-card" data-add-gen="${g}">＋<span>Agregar</span></button>
+        </div></div>`;
+    }).join('')}
+  </div>
+  ${navRow(TABS[1].label,TABS[3].label)}
+  ${state.modalPersonId!==null?renderModal():''}`;
+}
+function renderModal(){
+  const editing = state.modalPersonId==='new'? null : state.familia.find(p=>p.id===state.modalPersonId);
+  const p = editing || {id:'new',generacion:state._newGen||3,rol:'',nombre:'',nacimiento:'',profesion:'',nivel:'Medio',estado:'estabilidad',ahorraba:'A veces',gastaba:'No',prestaba:'No',dependia:'No',generaba:'No',perdia:'No',eventos:[],secretos:[],relacion:''};
+  return `<div class="overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="section-head"><h3 style="margin:0;">${editing?'Editar integrante':'Nuevo integrante'}</h3></div>
+      <div class="grid2">
+        <div><label>Nombre</label><input type="text" id="m-nombre" value="${p.nombre}"></div>
+        <div><label>Relación contigo (rol)</label><input type="text" id="m-rol" value="${p.rol}" placeholder="Ej: Abuelo paterno"></div>
+      </div>
+      <div class="grid3">
+        <div><label>Generación</label>
+          <select id="m-generacion">${[1,2,3,4].map(g=>`<option value="${g}" ${p.generacion==g?'selected':''}>${GEN_LABELS[g]}</option>`).join('')}</select>
+        </div>
+        <div><label>Año / época de nacimiento</label><input type="text" id="m-nacimiento" value="${p.nacimiento}"></div>
+        <div><label>Profesión</label><input type="text" id="m-profesion" value="${p.profesion}"></div>
+      </div>
+      <div class="grid2">
+        <div><label>Nivel económico aproximado</label>
+          <select id="m-nivel">${['Muy bajo','Bajo','Medio','Alto','Muy alto'].map(n=>`<option ${p.nivel===n?'selected':''}>${n}</option>`).join('')}</select>
+        </div>
+        <div><label>Estado / color en el mapa</label>
+          <select id="m-estado">${ESTADOS.map(e=>`<option value="${e.k}" ${p.estado===e.k?'selected':''}>${e.label}</option>`).join('')}</select>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="grid2">
+        ${[['ahorraba','¿Ahorraba?',['Siempre','Nunca','A veces']],
+           ['gastaba','¿Gastaba compulsivamente?',['Sí','No']],
+           ['prestaba','¿Prestaba dinero constantemente?',['Sí','No']],
+           ['dependia','¿Dependía económicamente de alguien?',['Sí','No']],
+           ['generaba','¿Generaba riqueza?',['Sí','No']],
+           ['perdia','¿Perdía dinero con frecuencia?',['Sí','No']]].map(([key,lbl,opts])=>`
+          <div><label>${lbl}</label><select id="m-${key}">${opts.map(o=>`<option ${p[key]===o?'selected':''}>${o}</option>`).join('')}</select></div>
+        `).join('')}
+      </div>
+      <div class="divider"></div>
+      <label>Eventos económicos importantes</label>
+      <div class="chip-group" id="m-eventos-group">
+        ${EVENTOS.map(ev=>`<span class="chip risk ${p.eventos.includes(ev.k)?'on':''}" data-ev="${ev.k}">${ev.label}</span>`).join('')}
+      </div>
+      <label>Secretos financieros conocidos</label>
+      <div class="chip-group" id="m-secretos-group">
+        ${SECRETOS.map(s=>`<span class="chip ${p.secretos.includes(s)?'on':''}" data-sec="${s}">${s}</span>`).join('')}
+      </div>
+      <label>Su relación con el dinero (descripción libre)</label>
+      <textarea id="m-relacion" placeholder="¿Cómo describirías su forma de vivir el dinero?">${p.relacion||''}</textarea>
+      <div class="modal-close-row">
+        ${editing?`<button class="btn danger" id="m-delete">Eliminar</button>`:''}
+        <button class="btn ghost" id="m-cancel">Cancelar</button>
+        <button class="btn gold" id="m-save">Guardar</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---- 3. Mapa visual (genograma) ---- */
+function renderMapaVisual(){
+  const gens=[1,2,3,4];
+  const tuNombre=state.personal.nombre||'Tú';
+  return `<div class="card">
+    <div class="section-head"><div class="section-num">03</div><h2 style="margin:0;">Mapa visual del clan</h2></div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin-top:0;">Representación indicativa de tu sistema familiar. El color de cada nodo refleja el estado económico que le asignaste.</p>
+    <div class="tree-wrap">
+      ${gens.map((g,idx)=>{
+        const members=state.familia.filter(p=>p.generacion===g);
+        const isLast=g===4;
+        const rowMembers = isLast ? members.concat([{id:'__tu__',nombre:tuNombre,rol:'Tú',estado:'estabilidad',__star:true}]) : members;
+        return `${idx>0?'<div class="tree-connector"></div>':''}
+        <div class="tree-gen">
+          ${rowMembers.length? rowMembers.map(p=>{
+            const est=ESTADOS.find(e=>e.k===p.estado)||ESTADOS[1];
+            return `<div class="tree-node"><div class="dot" style="background:${est.color}">${p.__star?'★':(p.nombre||'?').slice(0,1).toUpperCase()}</div>
+              <div class="nm">${p.nombre||'Sin nombre'}</div><div class="rl">${p.rol||''}</div></div>`;
+          }).join('') : `<span style="font-size:12px;color:#aaa;">Sin integrantes registrados aún</span>`}
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="legend">${ESTADOS.map(e=>`<span><i style="background:${e.color}"></i>${e.label}</span>`).join('')}<span><i style="background:${ESTADOS[1].color}"></i>★ = tú</span></div>
+  </div>
+  ${navRow(TABS[2].label,TABS[4].label)}`;
+}
+
+/* ---- 4. Cronología ---- */
+function renderCronologia(){
+  const sorted=[...state.cronologia].sort((a,b)=>(a.year||'').localeCompare(b.year||''));
+  return `<div class="card">
+    <div class="section-head"><div class="section-num">04</div><h2 style="margin:0;">Cronología del dinero</h2></div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin-top:0;">Registra los hitos económicos del clan en orden. Solo verlos ya genera insights.</p>
+    <div class="grid3" style="align-items:end;margin-bottom:14px;">
+      <div><label>Año</label><input type="text" id="c-year" placeholder="Ej: 1998"></div>
+      <div style="grid-column:span 2;"><label>Qué ocurrió</label><input type="text" id="c-texto" placeholder="Ej: Abuelo pierde la finca"></div>
+    </div>
+    <button class="btn gold small" id="c-add">＋ Agregar al mapa</button>
+    <div class="divider"></div>
+    <div class="timeline">
+      ${sorted.length? sorted.map(c=>`<div class="tl-item"><div class="tl-year">${c.year||'S/F'}</div><div>${c.texto}
+        <button class="btn ghost small no-print" data-del-cron="${c.id}" style="margin-left:8px;padding:2px 8px;font-size:11px;">Quitar</button></div></div>`).join('')
+        : `<p style="color:#aaa;font-size:13px;">Aún no has agregado hitos.</p>`}
+    </div>
+  </div>
+  ${navRow(TABS[3].label,TABS[5].label)}`;
+}
+
+/* ---- 5. Frases ---- */
+function renderFrases(){
+  const grouped={};
+  CATEGORIAS_FRASE.forEach(c=>grouped[c]=[]);
+  state.frases.forEach(f=>{(grouped[f.categoria]||(grouped[f.categoria]=[])).push(f);});
+  return `<div class="card">
+    <div class="section-head"><div class="section-num">05</div><h2 style="margin:0;">Mapa de frases</h2></div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin-top:0;">Anota literalmente las frases sobre el dinero que recuerdes de tu familia. El sistema las agrupa por categoría.</p>
+    <div class="grid3" style="align-items:end;">
+      <div><label>Frase</label><input type="text" id="fr-texto" placeholder='Ej: "Nunca alcanza"'></div>
+      <div><label>¿Quién la decía?</label><input type="text" id="fr-quien" placeholder="Ej: Mamá"></div>
+      <div><label>Categoría</label><select id="fr-cat">${CATEGORIAS_FRASE.map(c=>`<option>${c}</option>`).join('')}</select></div>
+    </div>
+    <button class="btn gold small" id="fr-add" style="margin-top:10px;">＋ Agregar frase</button>
+    <div class="phrase-cols">
+      ${CATEGORIAS_FRASE.map(c=>`<div class="phrase-col"><h4>${c}</h4>${(grouped[c]||[]).map(f=>`<div class="phrase-tag">${f.texto}<small>${f.quien||'—'} · <a href="#" data-del-frase="${f.id}" style="color:var(--oxblood);">quitar</a></small></div>`).join('')||`<span style="font-size:12px;color:#bbb;">—</span>`}</div>`).join('')}
+    </div>
+    <div class="divider"></div>
+    <div class="grid2">
+      <div><label>¿Cuál fue la frase que más escuchaste?</label><textarea id="fr-mas">${state.fraseMasEscuchada||''}</textarea></div>
+      <div><label>¿Cuál todavía sigue apareciendo en tu mente?</label><textarea id="fr-sigue">${state.fraseQueSigue||''}</textarea></div>
+    </div>
+  </div>
+  ${navRow(TABS[4].label,TABS[6].label)}`;
+}
+
+/* ---- 6. Índice IRTF + Radar ---- */
+function radarSVG(pcts){
+  const labels=['Pérdidas','Creencias','Conductas','Relación Actual','Lealtades'];
+  const cx=150,cy=140,R=100;
+  const pts=(vals)=>vals.map((v,i)=>{
+    const ang=(-90+i*72)*Math.PI/180;
+    const r=R*(v/100);
+    return [cx+r*Math.cos(ang), cy+r*Math.sin(ang)];
+  });
+  const outerPts=[0,1,2,3,4].map(i=>{const ang=(-90+i*72)*Math.PI/180;return [cx+R*Math.cos(ang),cy+R*Math.sin(ang)];});
+  const dataPts=pts(pcts);
+  const poly=(arr)=>arr.map(p=>p.join(',')).join(' ');
+  const rings=[0.25,0.5,0.75,1].map(f=>`<polygon points="${poly(outerPts.map((p,i)=>{const ang=(-90+i*72)*Math.PI/180;return [cx+R*f*Math.cos(ang),cy+R*f*Math.sin(ang)];}))}" fill="none" stroke="#cfc4a4" stroke-width="1"/>`).join('');
+  const axes=outerPts.map((p,i)=>`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#cfc4a4" stroke-width="1"/>`).join('');
+  const labelPts=outerPts.map((p,i)=>{
+    const ang=(-90+i*72)*Math.PI/180;const lx=cx+(R+22)*Math.cos(ang),ly=cy+(R+22)*Math.sin(ang);
+    return `<text x="${lx}" y="${ly}" font-size="11" font-family="IBM Plex Mono, monospace" fill="#1D5C43" text-anchor="middle" dominant-baseline="middle">${labels[i]}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 300 300" width="100%" height="280" style="max-width:340px;display:block;margin:0 auto;">
+    ${rings}${axes}
+    <polygon points="${poly(dataPts)}" fill="rgba(199,160,59,0.35)" stroke="#C7A03B" stroke-width="2"/>
+    ${dataPts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#0E3B2C"/>`).join('')}
+    ${labelPts}
+  </svg>`;
+}
+function renderIndice(){
+  const sub=allSubtotals();
+  const pcts=[sub.A,sub.B,sub.C,sub.D,sub.E].map(s=>Math.round(100*s.score/s.max));
+  const band=getBand(sub.total);
+  const totalPct=Math.min(100,Math.round(100*sub.total/107));
+  return `<div class="card">
+    <div class="section-head"><div class="section-num">06</div><h2 style="margin:0;">Índice de Riesgo Transgeneracional Financiero (IRTF®)</h2></div>
+    <p style="font-size:13px;color:var(--ink-soft);">Este índice no constituye un diagnóstico clínico. Su finalidad es orientar tu exploración terapéutica dentro de esta metodología.</p>
+
+    <div class="index-block">
+      <h3>A · Pérdidas económicas del clan <span class="subtotal-badge">calculado automáticamente desde tu Árbol Familiar</span></h3>
+      <p style="font-size:12.5px;color:var(--ink-soft);">Subtotal A: <b>${sub.A.score}</b> / ${sub.A.max} — según los eventos que marcaste en las fichas de cada integrante.</p>
+    </div>
+
+    <div class="index-block">
+      <h3>B · Creencias limitantes <span class="subtotal-badge">${sub.B.score} / ${sub.B.max}</span></h3>
+      ${CREENCIAS.map(c=>`<div class="index-row"><span>${c.label}</span><label class="chip ${state.indiceB[c.k]?'on':''}" data-toggle-b="${c.k}" style="cursor:pointer;">${state.indiceB[c.k]?'Sí':'No'}</label></div>`).join('')}
+    </div>
+
+    <div class="index-block">
+      <h3>C · Conductas repetidas <span class="subtotal-badge">${sub.C.score} / ${sub.C.max}</span></h3>
+      ${CONDUCTAS.map(c=>`<div class="index-row"><span>${c.label}</span><label class="chip ${state.indiceC[c.k]?'on':''}" data-toggle-c="${c.k}" style="cursor:pointer;">${state.indiceC[c.k]?'Sí':'No'}</label></div>`).join('')}
+    </div>
+
+    <div class="index-block">
+      <h3>D · Tu relación actual con el dinero <span class="subtotal-badge">${sub.D.score} / ${sub.D.max}</span></h3>
+      ${RELACION.map(c=>`<div class="index-row"><span>${c.label}</span><label class="chip ${state.indiceD[c.k]?'on':''}" data-toggle-d="${c.k}" style="cursor:pointer;">${state.indiceD[c.k]?'Sí':'No'}</label></div>`).join('')}
+    </div>
+
+    <div class="index-block">
+      <h3>E · Lealtades invisibles <span class="subtotal-badge">${sub.E.score} / ${sub.E.max}</span></h3>
+      <p style="font-size:11.5px;color:var(--ink-soft);">0 = Nunca · 1 = Poco · 2 = Frecuente · 3 = Muy frecuente</p>
+      ${LEALTADES.map(l=>`<div class="index-row"><span>${l.label}</span>
+        <div class="scale-row">${[0,1,2,3].map(n=>`<button class="scale-btn ${((state.indiceE[l.k]||0)===n)?'on':''}" data-scale-l="${l.k}" data-val="${n}">${n}</button>`).join('')}</div>
+      </div>`).join('')}
+    </div>
+
+    <div class="divider"></div>
+    <div class="seal-wrap">
+      <div class="seal"><div class="pct">${totalPct}%</div><div class="lbl">Riesgo IRTF</div><div class="band">${band.label}</div></div>
+      ${radarSVG(pcts)}
+    </div>
+    <div class="band-note"><b>Puntaje total: ${sub.total} puntos.</b> ${band.desc}</div>
+  </div>
+  ${navRow(TABS[5].label,TABS[7].label)}`;
+}
+
+/* ---- 7. Hallazgos automáticos ---- */
+function pick(arr,seed){return arr[seed%arr.length];}
+function renderHallazgos(){
+  const sub=allSubtotals();
+  const pcts={A:sub.A.score/sub.A.max,B:sub.B.score/sub.B.max,C:sub.C.score/sub.C.max,D:sub.D.score/sub.D.max,E:sub.E.score/sub.E.max};
+  const ordered=Object.entries(pcts).sort((a,b)=>b[1]-a[1]);
+  const seed=sub.total||1;
+  const top=ordered.filter(([k,v])=>v>0).slice(0,3);
+  const prosperos=state.familia.filter(p=>p.estado==='prosperidad');
+  return `<div class="card">
+    <div class="section-head"><div class="section-num">07</div><h2 style="margin:0;">Hallazgos automáticos</h2></div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin-top:0;">Interpretaciones orientativas generadas a partir de tus respuestas — no son un diagnóstico objetivo.</p>
+    ${top.length? top.map(([k])=>`<div class="finding"><span class="tag">Eje ${k}</span>${pick(HALLAZGOS_BANCO[k],seed)}</div>`).join('')
+      : `<div class="finding"><span class="tag">Sin datos suficientes</span>Completa el Índice IRTF para generar hallazgos personalizados.</div>`}
+    ${prosperos.length? `<div class="finding" style="border-left-color:var(--green-bright);"><span class="tag">Recurso familiar</span>${HALLAZGO_POSITIVO[0]} (${prosperos.map(p=>p.nombre).join(', ')})</div>` : ''}
+  </div>
+  ${navRow(TABS[6].label,TABS[8].label)}`;
+}
+
+/* ---- 8. Informe final ---- */
+function renderInforme(){
+  const sub=allSubtotals();
+  const band=getBand(sub.total);
+  const h=state.hipotesis, c=state.conclusiones;
+  const nombre=state.personal.nombre||'—';
+  return `<div class="card">
+    <div class="section-head"><div class="section-num">08</div><h2 style="margin:0;">Hipótesis terapéutica</h2></div>
+    <label>¿Qué historia parece seguir repitiéndose en mi sistema familiar?</label>
+    <textarea id="h-patron">${h.patron}</textarea>
+    <label>¿Con quién de mi clan siento mayor identificación?</label>
+    <textarea id="h-miembro">${h.miembro}</textarea>
+    <label>¿Qué patrón creo que estoy intentando reparar?</label>
+    <textarea id="h-repito">${h.repito}</textarea>
+    <label>¿Qué nueva historia económica deseo construir?</label>
+    <textarea id="h-nueva">${h.nuevaHistoria}</textarea>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Conclusiones del genograma</h3>
+    <label>Los tres principales bloqueos encontrados</label>
+    <div class="grid3">
+      <input type="text" id="cc-b1" value="${c.bloqueo1}" placeholder="1.">
+      <input type="text" id="cc-b2" value="${c.bloqueo2}" placeholder="2.">
+      <input type="text" id="cc-b3" value="${c.bloqueo3}" placeholder="3.">
+    </div>
+    <label>Las tres mayores fortalezas heredadas</label>
+    <div class="grid3">
+      <input type="text" id="cc-f1" value="${c.fortaleza1}" placeholder="1.">
+      <input type="text" id="cc-f2" value="${c.fortaleza2}" placeholder="2.">
+      <input type="text" id="cc-f3" value="${c.fortaleza3}" placeholder="3.">
+    </div>
+    <label>El aprendizaje más importante</label>
+    <textarea id="cc-aprendizaje">${c.aprendizaje}</textarea>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Resumen del expediente</h3>
+    <div class="report-grid">
+      <div class="mini-stat"><div class="n">${state.familia.length}</div><div class="l">Integrantes mapeados</div></div>
+      <div class="mini-stat"><div class="n">${state.cronologia.length}</div><div class="l">Hitos en la cronología</div></div>
+      <div class="mini-stat"><div class="n">${state.frases.length}</div><div class="l">Frases registradas</div></div>
+      <div class="mini-stat"><div class="n">${sub.total} pts</div><div class="l">Índice IRTF · ${band.label}</div></div>
+    </div>
+  </div>
+
+  <div class="note-frame">
+    <div class="note-inner" style="text-align:center;">
+      ${corners()}
+      <div class="eyebrow" style="color:var(--gold-bright);">Mi declaración</div>
+      <h3 style="color:var(--ivory);margin:8px 0 16px;">Nueva Historia Financiera de ${nombre}</h3>
+      <p class="declar">"Honro la historia económica de mi sistema familiar.<br>
+      Reconozco el esfuerzo, el dolor y las decisiones que hicieron posible que hoy esté aquí.<br>
+      Agradezco lo recibido y libero aquello que ya no necesito cargar.<br>
+      Elijo construir una relación más consciente, libre y responsable con el dinero.<br>
+      Me permito prosperar sin olvidar de dónde vengo, y escribo una nueva historia<br>
+      para quienes vienen después de mí."</p>
+    </div>
+  </div>
+
+  <div class="nav-row no-print">
+    <button class="btn ghost" data-goto="${TABS.length-2}">&larr; ${TABS[TABS.length-2].label}</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn ghost" id="btn-reset">Reiniciar expediente</button>
+      <button class="btn gold" id="btn-print">🖨 Descargar / Imprimir PDF</button>
+    </div>
+  </div>
+  <footer class="credit no-print">Método L.I.B.E.R.A.® · El Código Genético de la Escasez — Herramienta de autoexploración orientativa, no un diagnóstico clínico.</footer>`;
+}
+
+/* ================= MAIN RENDER ================= */
+function render(){
+  const app=document.getElementById('app');
+  let body='';
+  switch(state.tab){
+    case 0: body=renderPortada();break;
+    case 1: body=renderInfo();break;
+    case 2: body=renderArbol();break;
+    case 3: body=renderMapaVisual();break;
+    case 4: body=renderCronologia();break;
+    case 5: body=renderFrases();break;
+    case 6: body=renderIndice();break;
+    case 7: body=renderHallazgos();break;
+    case 8: body=renderInforme();break;
+  }
+  app.innerHTML=renderTopbar()+body;
+  bindEvents();
+}
+
+/* ================= EVENTS ================= */
+function bindEvents(){
+  document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{state.tab=parseInt(b.dataset.goto);save();render();window.scrollTo({top:0,behavior:'smooth'});}));
+
+  if(state.tab===0){
+    document.querySelectorAll('[data-modo]').forEach(c=>c.addEventListener('click',()=>{state.modo=c.dataset.modo;save();render();}));
+  }
+
+  if(state.tab===1){
+    ['nombre','edad','profesion','ingresos'].forEach(f=>{
+      const inp=document.getElementById('f-'+f);
+      if(inp)inp.addEventListener('input',()=>{state.personal[f]=inp.value;save();});
+    });
+    document.querySelectorAll('#f-situacion-group .chip').forEach(c=>c.addEventListener('click',()=>{state.personal.situacion=c.dataset.sit;save();render();}));
+  }
+
+  if(state.tab===2){
+    document.querySelectorAll('[data-open]').forEach(c=>c.addEventListener('click',()=>{state.modalPersonId=c.dataset.open;render();}));
+    document.querySelectorAll('[data-add-gen]').forEach(c=>c.addEventListener('click',()=>{state._newGen=parseInt(c.dataset.addGen);state.modalPersonId='new';render();}));
+    bindModal();
+  }
+
+  if(state.tab===4){
+    const addBtn=document.getElementById('c-add');
+    if(addBtn)addBtn.addEventListener('click',()=>{
+      const y=document.getElementById('c-year').value.trim();
+      const t=document.getElementById('c-texto').value.trim();
+      if(!t)return;
+      state.cronologia.push({id:uid(),year:y,texto:t});
+      save();render();
+    });
+    document.querySelectorAll('[data-del-cron]').forEach(b=>b.addEventListener('click',()=>{
+      state.cronologia=state.cronologia.filter(c=>c.id!==b.dataset.delCron);save();render();
+    }));
+  }
+
+  if(state.tab===5){
+    const addBtn=document.getElementById('fr-add');
+    if(addBtn)addBtn.addEventListener('click',()=>{
+      const texto=document.getElementById('fr-texto').value.trim();
+      const quien=document.getElementById('fr-quien').value.trim();
+      const categoria=document.getElementById('fr-cat').value;
+      if(!texto)return;
+      state.frases.push({id:uid(),texto,quien,categoria});
+      save();render();
+    });
+    document.querySelectorAll('[data-del-frase]').forEach(a=>a.addEventListener('click',(e)=>{
+      e.preventDefault();
+      state.frases=state.frases.filter(f=>f.id!==a.dataset.delFrase);save();render();
+    }));
+    const mas=document.getElementById('fr-mas'), sigue=document.getElementById('fr-sigue');
+    if(mas)mas.addEventListener('input',()=>{state.fraseMasEscuchada=mas.value;save();});
+    if(sigue)sigue.addEventListener('input',()=>{state.fraseQueSigue=sigue.value;save();});
+  }
+
+  if(state.tab===6){
+    document.querySelectorAll('[data-toggle-b]').forEach(c=>c.addEventListener('click',()=>{state.indiceB[c.dataset.toggleB]=!state.indiceB[c.dataset.toggleB];save();render();}));
+    document.querySelectorAll('[data-toggle-c]').forEach(c=>c.addEventListener('click',()=>{state.indiceC[c.dataset.toggleC]=!state.indiceC[c.dataset.toggleC];save();render();}));
+    document.querySelectorAll('[data-toggle-d]').forEach(c=>c.addEventListener('click',()=>{state.indiceD[c.dataset.toggleD]=!state.indiceD[c.dataset.toggleD];save();render();}));
+    document.querySelectorAll('[data-scale-l]').forEach(b=>b.addEventListener('click',()=>{state.indiceE[b.dataset.scaleL]=parseInt(b.dataset.val);save();render();}));
+  }
+
+  if(state.tab===8){
+    const map={'h-patron':['hipotesis','patron'],'h-miembro':['hipotesis','miembro'],'h-repito':['hipotesis','repito'],'h-nueva':['hipotesis','nuevaHistoria'],
+      'cc-b1':['conclusiones','bloqueo1'],'cc-b2':['conclusiones','bloqueo2'],'cc-b3':['conclusiones','bloqueo3'],
+      'cc-f1':['conclusiones','fortaleza1'],'cc-f2':['conclusiones','fortaleza2'],'cc-f3':['conclusiones','fortaleza3'],
+      'cc-aprendizaje':['conclusiones','aprendizaje']};
+    Object.entries(map).forEach(([id,[a,b]])=>{
+      const inp=document.getElementById(id);
+      if(inp)inp.addEventListener('input',()=>{state[a][b]=inp.value;save();});
+    });
+    const printBtn=document.getElementById('btn-print');
+    if(printBtn)printBtn.addEventListener('click',()=>window.print());
+    const resetBtn=document.getElementById('btn-reset');
+    if(resetBtn)resetBtn.addEventListener('click',()=>{
+      if(confirm('¿Seguro que quieres reiniciar todo el expediente? Esta acción no se puede deshacer.')){
+        state=blankState();save();render();window.scrollTo({top:0});
+      }
+    });
+  }
+}
+
+function bindModal(){
+  const overlay=document.getElementById('modalOverlay');
+  if(!overlay)return;
+  const evGroup=overlay.querySelector('#m-eventos-group');
+  const secGroup=overlay.querySelector('#m-secretos-group');
+  let tempEventos = (state.modalPersonId==='new'?[]:[...(state.familia.find(p=>p.id===state.modalPersonId)?.eventos||[])]);
+  let tempSecretos = (state.modalPersonId==='new'?[]:[...(state.familia.find(p=>p.id===state.modalPersonId)?.secretos||[])]);
+
+  evGroup.querySelectorAll('[data-ev]').forEach(chip=>chip.addEventListener('click',()=>{
+    const k=chip.dataset.ev;
+    if(tempEventos.includes(k)){tempEventos=tempEventos.filter(x=>x!==k);chip.classList.remove('on');}
+    else{tempEventos.push(k);chip.classList.add('on');}
+  }));
+  secGroup.querySelectorAll('[data-sec]').forEach(chip=>chip.addEventListener('click',()=>{
+    const s=chip.dataset.sec;
+    if(tempSecretos.includes(s)){tempSecretos=tempSecretos.filter(x=>x!==s);chip.classList.remove('on');}
+    else{tempSecretos.push(s);chip.classList.add('on');}
+  }));
+
+  document.getElementById('m-cancel').addEventListener('click',()=>{state.modalPersonId=null;render();});
+  overlay.addEventListener('click',(e)=>{if(e.target===overlay){state.modalPersonId=null;render();}});
+
+  const delBtn=document.getElementById('m-delete');
+  if(delBtn)delBtn.addEventListener('click',()=>{
+    if(confirm('¿Eliminar a este integrante del árbol?')){
+      state.familia=state.familia.filter(p=>p.id!==state.modalPersonId);
+      state.modalPersonId=null;save();render();
+    }
+  });
+
+  document.getElementById('m-save').addEventListener('click',()=>{
+    const data={
+      rol:document.getElementById('m-rol').value.trim(),
+      nombre:document.getElementById('m-nombre').value.trim(),
+      generacion:parseInt(document.getElementById('m-generacion').value),
+      nacimiento:document.getElementById('m-nacimiento').value.trim(),
+      profesion:document.getElementById('m-profesion').value.trim(),
+      nivel:document.getElementById('m-nivel').value,
+      estado:document.getElementById('m-estado').value,
+      ahorraba:document.getElementById('m-ahorraba').value,
+      gastaba:document.getElementById('m-gastaba').value,
+      prestaba:document.getElementById('m-prestaba').value,
+      dependia:document.getElementById('m-dependia').value,
+      generaba:document.getElementById('m-generaba').value,
+      perdia:document.getElementById('m-perdia').value,
+      eventos:tempEventos,
+      secretos:tempSecretos,
+      relacion:document.getElementById('m-relacion').value.trim()
+    };
+    if(state.modalPersonId==='new'){
+      data.id=uid();
+      state.familia.push(data);
+    }else{
+      const idx=state.familia.findIndex(p=>p.id===state.modalPersonId);
+      state.familia[idx]=Object.assign({id:state.modalPersonId},data);
+    }
+    state.modalPersonId=null;save();render();
+  });
+}
+
+/* ================= INIT ================= */
+load();
+render();
+</script>
+</body>
+</html>
